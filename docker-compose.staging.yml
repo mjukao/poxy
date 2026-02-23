@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  nginx:
+    container_name: nginx-proxy-staging
+    ports:
+      - "8080:80"
+      - "8443:443"
+    environment:
+      - NGINX_ENV=staging
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  backend:
+    container_name: backend-api-staging
+    environment:
+      - NODE_ENV=staging
+      - PORT=3000
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 768M
